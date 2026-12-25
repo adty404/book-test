@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use App\Book;
 use App\BookReview;
 use App\User;
@@ -95,9 +96,7 @@ class BookReviewTest extends TestCase
         $response->assertStatus(404);
     }
 
-    /**
-     * @dataProvider validationDataProvider
-     */
+    #[DataProvider('validationDataProvider')]
     public function testValidation(array $invalidData, string $invalidParameter)
     {
         $book = Book::factory()->createOne(['isbn' => '9788328302341']);
@@ -117,7 +116,7 @@ class BookReviewTest extends TestCase
         $response->assertJsonValidationErrors([$invalidParameter]);
     }
 
-    public function validationDataProvider()
+    public static function validationDataProvider()
     {
         return [
             [['review' => null], 'review'],
