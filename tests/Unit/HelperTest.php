@@ -2,6 +2,7 @@
 
 namespace Tests\Unit;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class HelperTest extends TestCase
@@ -19,15 +20,15 @@ class HelperTest extends TestCase
     /**
      * test if usd_to_rupiah_format has 0 input
      * 
-     * @dataProvider usdToRupiahDataProvider
      * @return void
      */
+    #[DataProvider('usdToRupiahDataProvider')]
     public function testUsdToRupiahFormatConverterInputZero(mixed $input, string $output)
     {
         $this->assertEquals(usd_to_rupiah_format($input), $output);
     }
 
-    public function usdToRupiahDataProvider()
+    public static function usdToRupiahDataProvider()
     {
         return [
             [null, 'Rp 0,00'],

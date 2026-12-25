@@ -24,7 +24,7 @@ class CreateBooksTable extends Migration
             $table->string('isbn')->unique();
             $table->string('title');
             $table->text('description');
-            $table->double('price', 12, 2);
+            $table->double('price');
             $table->integer('published_year');
         });
 

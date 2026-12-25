@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use App\Author;
 use App\Book;
 use App\Jobs\RetreiveBookContentsJob;
@@ -98,9 +99,7 @@ class BookPostTest extends TestCase
         Bus::assertDispatched(RetreiveBookContentsJob::class);
     }
 
-    /**
-     * @dataProvider validationDataProvider
-     */
+    #[DataProvider('validationDataProvider')]
     public function testValidation(array $invalidData, string $invalidParameter)
     {
         $book = Book::factory()->createOne(['isbn' => '9788328302341']);
@@ -126,7 +125,7 @@ class BookPostTest extends TestCase
         $response->assertJsonValidationErrors([$invalidParameter]);
     }
 
-    public function validationDataProvider()
+    public static function validationDataProvider()
     {
         return [
             [['price' => null], 'price'],
